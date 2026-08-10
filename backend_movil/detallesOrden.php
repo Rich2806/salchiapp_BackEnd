@@ -3,7 +3,7 @@
 include '../backend/conexion.php';
 
 //2.- Prepara la instrucción (query) para la base datos.
-$query ="SELECT i.id_insumo, i.num_insumo, i.descripcion, od.cantidad FROM orden_detalles AS od
+$query ="SELECT o.id_orden, i.id_insumo, i.num_insumo, i.descripcion, od.cantidad, i.url_imagen FROM orden_detalles AS od
                                                 LEFT JOIN orden_salida AS o ON od.id_orden = o.id_orden
                                                 RIGHT JOIN insumo AS i ON i.id_insumo = od.id_insumo WHERE o.id_orden = ?";
 
